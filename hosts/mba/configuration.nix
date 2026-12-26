@@ -34,10 +34,6 @@
         name = "TheBoredTeam/boring-notch";
         trusted = true;
       }
-      {
-        name = "d12frosted/emacs-plus";
-        trusted = true;
-      }
     ];
     brews = [
       {
@@ -47,7 +43,6 @@
     ];
     casks = [
       "crossover"
-      "emacs-plus-app"
       "ghostty"
       "karabiner-elements"
       "linearmouse"
@@ -64,20 +59,6 @@
       # "Infuse" = 1136220934;
       # "RetroArch" = 6499539433;
     };
-  };
-
-  launchd.user.agents.emacs.serviceConfig = {
-    Label = "gnu.emacs.daemon";
-    KeepAlive = true;
-    ProgramArguments = [
-      "/bin/zsh"
-      "-ilc"
-      "emacs --fg-daemon"
-    ];
-    RunAtLoad = true;
-    ProcessType = "Interactive";
-    StandardErrorPath = "/tmp/emacs.err.log";
-    StandardOutPath = "/tmp/emacs.out.log";
   };
 
   services.sketchybar = {

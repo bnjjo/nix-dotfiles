@@ -29,8 +29,8 @@
   programs.bash = {
     enable = true;
     shellAliases = {
-      l = "ls -a";
-      ll = "ls -a";
+      l = "ls -la";
+      ll = "l";
     };
     initExtra = ''
       set -o vi
@@ -44,11 +44,14 @@
     };
     shellAliases = {
       fastfetch = "^fastfetch --logo 'NixOS'";
-      l = "ls -a";
-      ll = "ls -a";
+      l = "ll";
     };
     extraConfig = ''
       $env.config.edit_mode = "vi"
+
+      def ll [pattern?: glob] {
+        ls -la ($pattern | default ".") | select mode name type size modified
+      }
 
       def reb [] {
         sudo darwin-rebuild switch --flake $"($env.HOME)/nix-dotfiles#nix-darwin"

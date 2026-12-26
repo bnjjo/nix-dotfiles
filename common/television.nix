@@ -1,6 +1,14 @@
-{...}: {
+{pkgs, ...}: {
   programs.television = {
     enable = true;
+    package = pkgs.television.overrideAttrs (old: {
+      preInstall =
+        (old.preInstall or "")
+        + ''
+          mkdir -p target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/assets
+          cp man/tv.1 target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/assets/tv.1
+        '';
+    });
     enableNushellIntegration = true;
     settings = {};
     channels = {

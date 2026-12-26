@@ -23,5 +23,8 @@
       ])
       fenix.packages.${pkgs.stdenv.hostPlatform.system}.default.rustfmt
     ])
+
+    # python
+    python3
   ];
 }
